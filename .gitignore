@@ -1,0 +1,7 @@
+node_modules
+dist
+shots
+assets-src
+.DS_Store
+.env
+.env.*

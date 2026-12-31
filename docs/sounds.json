@@ -1,0 +1,386 @@
+[
+  {
+    "file": "foot-road-1.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single very heavy animal footfalls on a hard-packed dirt road, a deep dull thud with a short crunch of gravel under a thick padded foot, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the racing ostriches on the dirt road. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.road.0",
+      "foot.road.1",
+      "foot.road.2",
+      "foot.road.3"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-road-2.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single very heavy animal footfalls on a hard-packed dirt road, a deep dull thud with a short crunch of gravel under a thick padded foot, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the racing ostriches on the dirt road. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.road.4",
+      "foot.road.5",
+      "foot.road.6",
+      "foot.road.7"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-verge-1.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single very heavy animal footfalls sinking into loose deep gravel, a low thud and a rich crunch of small stones that scatter, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the racing ostriches on the gravel edge. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.verge.0",
+      "foot.verge.1",
+      "foot.verge.2",
+      "foot.verge.3"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-verge-2.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single very heavy animal footfalls sinking into loose deep gravel, a low thud and a rich crunch of small stones that scatter, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the racing ostriches on the gravel edge. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.verge.4",
+      "foot.verge.5",
+      "foot.verge.6",
+      "foot.verge.7"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-veld-1.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single heavy animal footfalls in soft dry sand with brittle grass and small dry twigs, a muffled thump and a soft sandy scuff, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the racing ostriches on open sand and scrub. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.veld.0",
+      "foot.veld.1",
+      "foot.veld.2",
+      "foot.veld.3"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-veld-2.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single heavy animal footfalls in soft dry sand with brittle grass and small dry twigs, a muffled thump and a soft sandy scuff, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the racing ostriches on open sand and scrub. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.veld.4",
+      "foot.veld.5",
+      "foot.veld.6",
+      "foot.veld.7"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "boom-1.mp3",
+    "prompt": "A male ostrich booming call: a very deep, hollow, throaty hoo, hoo, hooooo made with a closed beak and an inflated neck, like a distant lion, two short notes and one long falling note. Close, outdoors, no music.",
+    "seconds": 4,
+    "loop": false,
+    "variants": 1,
+    "use": "Call of a cock ostrich at the start line and in the menu.",
+    "replaces": [
+      "boom.0"
+    ],
+    "longest": 3.4
+  },
+  {
+    "file": "boom-2.mp3",
+    "prompt": "Deep resonant territorial boom of a large male ostrich, chest-shaking low hum in three pulses, short, short, long, with breath in it. Open dry plain, no music, no other birds.",
+    "seconds": 4,
+    "loop": false,
+    "variants": 1,
+    "use": "Call of a cock ostrich at the start line and in the menu.",
+    "replaces": [
+      "boom.1"
+    ],
+    "longest": 3.4
+  },
+  {
+    "file": "hiss.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. An angry ostrich hisses three times with an open beak, a harsh breathy throat hiss, short and aggressive, silence between each hiss.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 3,
+    "use": "An ostrich attacks. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "hiss.0",
+      "hiss.1",
+      "hiss.2"
+    ],
+    "longest": 0.8
+  },
+  {
+    "file": "rustle.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. A large bird shakes its big soft feathers, three short separate feather rustles, dry and light, silence between them.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 3,
+    "use": "Feathers move while a bird runs, jumps or is hit. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "rustle.0",
+      "rustle.1",
+      "rustle.2"
+    ],
+    "longest": 0.45
+  },
+  {
+    "file": "inhale.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Short hard inhales of a big exhausted animal after a sprint, open mouth, raspy wide throat, air rushing in, separate breaths with silence between.",
+    "seconds": 5,
+    "loop": false,
+    "variants": 3,
+    "use": "Breathing of the player's bird, faster when it is tired. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "inhale.0",
+      "inhale.1",
+      "inhale.2"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "exhale.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Short hard exhales of a big exhausted animal after a sprint, a breathy huff from a wide throat, no growl, separate breaths with silence between.",
+    "seconds": 5,
+    "loop": false,
+    "variants": 3,
+    "use": "Breathing of the player's bird, faster when it is tired. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "exhale.0",
+      "exhale.1",
+      "exhale.2"
+    ],
+    "longest": 0.5
+  },
+  {
+    "file": "kick.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Three separate powerful animal kicks hitting a heavy feathered body, a hard slap and a deep fleshy thud with a puff of feathers, silence between each hit.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 3,
+    "use": "A kick lands on another bird. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "kick.0",
+      "kick.1",
+      "kick.2"
+    ],
+    "longest": 0.8
+  },
+  {
+    "file": "slam.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Three separate heavy body slams, one large feathered animal shoulders into another, a deep muffled body impact with ruffled feathers, silence between each hit.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 3,
+    "use": "One bird rams another with its body. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "slam.0",
+      "slam.1",
+      "slam.2"
+    ],
+    "longest": 0.8
+  },
+  {
+    "file": "whoosh.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Three separate fast whooshes of a big wing cutting the air, soft and feathery, not metallic, silence between them.",
+    "seconds": 5,
+    "loop": false,
+    "variants": 3,
+    "use": "Swing of a kick or a slam, and the jump. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "whoosh.0",
+      "whoosh.1",
+      "whoosh.2"
+    ],
+    "longest": 0.45
+  },
+  {
+    "file": "stumble.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. A heavy running animal stumbles on gravel, two or three quick uneven scuffing steps that kick up stones, three separate stumbles with silence between them.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 3,
+    "use": "A bird loses its footing after a hit. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "stumble.0",
+      "stumble.1",
+      "stumble.2"
+    ],
+    "longest": 0.8
+  },
+  {
+    "file": "fall-1.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. A very heavy animal crashes down at full speed on a gravel road, a big thud, tumbles once and slides to a stop in loose stones.",
+    "seconds": 3,
+    "loop": false,
+    "variants": 1,
+    "use": "A bird goes down at full speed.",
+    "replaces": [
+      "fall.0"
+    ],
+    "longest": 2.2
+  },
+  {
+    "file": "fall-2.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. A large bird trips and falls hard on dirt, a body thump, wings slapping the ground, then a long scraping slide through gravel and sand.",
+    "seconds": 3,
+    "loop": false,
+    "variants": 1,
+    "use": "A bird goes down at full speed.",
+    "replaces": [
+      "fall.1"
+    ],
+    "longest": 2.2
+  },
+  {
+    "file": "wind.mp3",
+    "prompt": "Steady gentle wind over an open semi-desert plain with dry grass and low bushes, soft slow gusts, airy, wide, no birds, no insects, no music. Seamless ambience loop.",
+    "seconds": 20,
+    "loop": true,
+    "variants": 1,
+    "use": "Background bed all the time.",
+    "replaces": [
+      "wind"
+    ],
+    "stereo": true
+  },
+  {
+    "file": "rush.mp3",
+    "prompt": "Constant wind rushing past the ears at sixty kilometres an hour, soft low buffeting and airy hiss, no engine, no music. Seamless loop.",
+    "seconds": 10,
+    "loop": true,
+    "variants": 1,
+    "use": "Air past the player's ears, louder with speed.",
+    "replaces": [
+      "rush"
+    ],
+    "stereo": true
+  },
+  {
+    "file": "cicadas.mp3",
+    "prompt": "Cicadas shimmering in hot dry semi-desert bushes in the late afternoon, a high steady buzzing trill that swells slowly, no birds, no music. Seamless ambience loop.",
+    "seconds": 14,
+    "loop": true,
+    "variants": 1,
+    "use": "Background bed, quiet.",
+    "replaces": [
+      "cicadas"
+    ]
+  },
+  {
+    "file": "crowd.mp3",
+    "prompt": "A small crowd of about thirty farmers and families cheering at an outdoor country race, scattered shouts, clapping, no clear words, no announcer, no music. Seamless loop.",
+    "seconds": 14,
+    "loop": true,
+    "variants": 1,
+    "use": "People at the finish line.",
+    "replaces": [
+      "crowd"
+    ],
+    "stereo": true
+  },
+  {
+    "file": "windpump.mp3",
+    "prompt": "An old steel farm windpump turning slowly, a dry rhythmic metal creak and squeak on each turn, a soft clank of the pump rod, no wind noise, no music. Seamless loop.",
+    "seconds": 10,
+    "loop": true,
+    "variants": 1,
+    "use": "Heard near a farm windpump beside the course.",
+    "replaces": [
+      "windpump"
+    ]
+  },
+  {
+    "file": "korhaan-1.mp3",
+    "prompt": "A Karoo korhaan pair calling in the distance, a hoarse frog-like rhythmic croak, crraak-rrak crraak-rrak, repeated four times, open plain, no music.",
+    "seconds": 4,
+    "loop": false,
+    "variants": 1,
+    "use": "Distant bird call now and then.",
+    "replaces": [
+      "korhaan.0"
+    ],
+    "longest": 3
+  },
+  {
+    "file": "korhaan-2.mp3",
+    "prompt": "A small bustard calls from dry veld, a harsh guttural rattling croak in a fast even rhythm, distant, open land, no music.",
+    "seconds": 4,
+    "loop": false,
+    "variants": 1,
+    "use": "Distant bird call now and then.",
+    "replaces": [
+      "korhaan.1"
+    ],
+    "longest": 3
+  },
+  {
+    "file": "sheep.mp3",
+    "prompt": "Three separate sheep bleats on an open farm, one deep ewe, one lamb, one ram, some seconds apart, natural, no other animals, no music.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 3,
+    "use": "Distant farm sheep now and then. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "sheep.0",
+      "sheep.1",
+      "sheep.2"
+    ],
+    "longest": 1.5
+  },
+  {
+    "file": "dove.mp3",
+    "prompt": "A ring-necked dove coos in a quiet dry landscape, the rolling three-note call, kuk-coorrr-uk, two separate calls with silence between them, no other birds.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 2,
+    "use": "Distant dove in the menu. \"variants\" = 2: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "dove.0",
+      "dove.1"
+    ],
+    "longest": 1.6
+  },
+  {
+    "file": "cowbell.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. An old hand-forged iron cowbell struck once, then once more, a short dull clonk with a brief ring, silence between.",
+    "seconds": 4,
+    "loop": false,
+    "variants": 2,
+    "use": "Countdown, laps and the last lap. \"variants\" = 2: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "cowbell.0",
+      "cowbell.1"
+    ],
+    "longest": 1.1
+  },
+  {
+    "file": "shot.mp3",
+    "prompt": "A single starting pistol shot in the open air, a sharp dry crack with a faint echo from far hills, one shot only.",
+    "seconds": 3,
+    "loop": false,
+    "variants": 1,
+    "use": "Start of the race.",
+    "replaces": [
+      "shot"
+    ],
+    "longest": 2.6
+  }
+]

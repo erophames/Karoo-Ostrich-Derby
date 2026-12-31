@@ -1,0 +1,63 @@
+// Cape Town land, offline work.   node tools/optimize-capetown-land.mjs ground|cover   (no argument = both). The mountains: tools/optimize-capetown-land-far.mjs
+// ground -> public/tex/capetown/ground/{l}_c.webp (albedo), {l}_d.webp (grey sheet: nx | ny | height | rough). Height is integrated from the normals.
+import sharp from 'sharp'; import fs from 'node:fs';
+const what = process.argv.slice(2), on = (k) => !what.length || what.includes(k), SRC = 'assets-src/polyhaven/tex/', OUT = 'public/tex/capetown/ground/', S = 1024;
+fs.mkdirSync(OUT, { recursive: true });
+// ------------------------------------------------------------------ small radix-2 FFT
+export function fft(re, im, inv) { const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+  for (let len = 2; len <= n; len <<= 1) { const a = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a), h = len >> 1; for (let i = 0; i < n; i += len) { let cr = 1, ci = 0; for (let k = 0; k < h; k++) { const p = i + k, q = p + h, xr = re[q] * cr - im[q] * ci, xi = re[q] * ci + im[q] * cr; re[q] = re[p] - xr; im[q] = im[p] - xi; re[p] += xr; im[p] += xi; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+  if (inv) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; } }
+function fft2(re, im, n, inv) { const a = new Float64Array(n), b = new Float64Array(n); for (let y = 0; y < n; y++) { a.set(re.subarray(y * n, y * n + n)); b.set(im.subarray(y * n, y * n + n)); fft(a, b, inv); re.set(a, y * n); im.set(b, y * n); } for (let x = 0; x < n; x++) { for (let y = 0; y < n; y++) { a[y] = re[y * n + x]; b[y] = im[y * n + x]; } fft(a, b, inv); for (let y = 0; y < n; y++) { re[y * n + x] = a[y]; im[y * n + x] = b[y]; } } }
+function integrate(nor, c, n) { // Frankot-Chellappa: height whose slopes are the normal map (gl: +y up)
+  const pr = new Float64Array(n * n), pi = new Float64Array(n * n), qr = new Float64Array(n * n), qi = new Float64Array(n * n);
+  for (let i = 0; i < n * n; i++) { const x = nor[i * c] / 127.5 - 1, y = nor[i * c + 1] / 127.5 - 1, z = Math.max(0.2, nor[i * c + 2] / 127.5 - 1); pr[i] = -x / z; qr[i] = y / z; }
+  fft2(pr, pi, n); fft2(qr, qi, n); const hr = new Float64Array(n * n), hi = new Float64Array(n * n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = 2 * Math.PI * (x > n / 2 ? x - n : x) / n, v = 2 * Math.PI * (y > n / 2 ? y - n : y) / n, d = u * u + v * v, i = y * n + x; if (!d) continue; const hp = d / (d + 0.0009); /* no big waves */ hr[i] = (u * pi[i] + v * qi[i]) / d * hp; hi[i] = -(u * pr[i] + v * qr[i]) / d * hp; }
+  fft2(hr, hi, n, true); return hr;
+}
+const raw = (f, n = S) => sharp(f).resize(n, n, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer({ resolveWithObject: true }).then((r) => ({ d: r.data, c: r.info.channels }));
+function lowpass(src, c, k, G = 32) { // wrap-around low pass
+  const n = S / G, w = (q) => (q + G) % G; let g = new Float32Array(G * G); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) g[((y / n) | 0) * G + ((x / n) | 0)] += src[(y * S + x) * c + k] / (n * n);
+  for (let p = 0; p < 6; p++) { const o = g.slice(); for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) g[y * G + x] = (o[y * G + x] * 4 + o[w(y - 1) * G + x] + o[w(y + 1) * G + x] + o[y * G + w(x - 1)] + o[y * G + w(x + 1)]) / 8; }
+  return { mean: g.reduce((a, b) => a + b, 0) / g.length, at(x, y) { const u = x / n - 0.5, v = y / n - 0.5, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (g[w(j) * G + w(i)] * (1 - a) + g[w(j) * G + w(i + 1)] * a) * (1 - b) + (g[w(j + 1) * G + w(i)] * (1 - a) + g[w(j + 1) * G + w(i + 1)] * a) * b; } };
+}
+//                    0 dry sand (fine)    1 damp sand        2 shelly sand     3 smooth tar   4 coarse tar     5 paving slabs         6 lawn         7 coastal rock and moss
+const LAYERS = [['sandy_gravel_02', 0.95], ['damp_beach_sand', 0.95], ['coast_sand_01', 0.9], ['asphalt_04', 0.95], ['worn_asphalt', 0.95], ['rectangular_paving', 0.6], ['leafy_grass', 0.92], ['coast_sand_rocks_02', 0.7]];
+if (on('ground')) for (let l = 0; l < LAYERS.length; l++) {
+  const [id, flat] = LAYERS[l], dir = SRC + id + '/', f = fs.readdirSync(dir), pick = (r) => dir + f.find((n) => r.test(n)), [col, nor, arm] = await Promise.all([raw(pick(/diff/i)), raw(pick(/nor/i)), raw(pick(/arm/i))]);
+  const lpc = [0, 1, 2].map((k) => lowpass(col.d, col.c, k)), H = integrate(nor.d, nor.c, S), so = Float64Array.from(H).sort(), lo = so[(S * S * 0.005) | 0], hi = so[(S * S * 0.995) | 0], C = Buffer.alloc(S * S * 3), D = Buffer.alloc(S * S * 4), lpr = lowpass(arm.d, arm.c, 1);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const p = y * S + x, q = y * S * 4 + x, r = [0, 1, 2].map((k) => col.d[p * col.c + k] * (1 - flat + flat * lpc[k].mean / Math.max(8, lpc[k].at(x, y))));
+    if (id === 'leafy_grass' || id === 'worn_asphalt') { // fallen leaves: pull orange specks back to the colour of the ground
+      const [a, b, c] = r, leaf = Math.min(1, Math.max(0, (a - b) / 26)); const g = id === 'worn_asphalt' ? [52, 52, 53] : [92, 104, 52], k = (a + b + c) / 3 / (id === 'worn_asphalt' ? 50 : 92); for (let i = 0; i < 3; i++) r[i] += (g[i] * Math.min(1.25, k) - r[i]) * (id === 'worn_asphalt' ? 0.9 : leaf * 0.9); }
+    for (let k = 0; k < 3; k++) C[p * 3 + k] = Math.min(255, Math.max(0, r[k])); D[q] = nor.d[p * nor.c]; D[q + S] = nor.d[p * nor.c + 1]; D[q + 2 * S] = Math.min(255, Math.max(0, ((H[p] - lo) / (hi - lo)) * 255)); D[q + 3 * S] = Math.min(255, Math.max(0, arm.d[p * arm.c + 1] + (lpr.mean - lpr.at(x, y)) * flat)); }
+  await sharp(C, { raw: { width: S, height: S, channels: 3 } }).webp({ quality: 85, smartSubsample: true, effort: 5 }).toFile(`${OUT}${l}_c.webp`);
+  await sharp(D, { raw: { width: S * 4, height: S, channels: 1 } }).webp({ quality: 80, effort: 5 }).toFile(`${OUT}${l}_d.webp`);
+  console.log(l, id, 'mean', lpc.map((m) => m.mean | 0).join(' '), 'rough', lpr.mean | 0, 'relief', (hi - lo).toFixed(1), 'px');
+}
+// ------------------------------------------------------------------ cover: public/tex/capetown/ground/cover.webp, 1 m per pixel, x and z from -1024 to 1024. R side streets, G lawn, B built-up ground
+if (on('cover')) {
+  const { createTrack } = await import('../shared/track.js'), { cityToGame, coastToGame, shore, zones } = await import('../shared/capetown.js'), track = createTrack('capetown'), Z = zones(track), N = 2048, M = 1024, els = JSON.parse(fs.readFileSync('assets-src/osm/capetown/capetown.json')).elements, q = {};
+  const map = (g) => [(g.lon - 18.4155) * 111320 * Math.cos(33.913 * Math.PI / 180), -(g.lat + 33.913) * 110920], path = (pts, o = '') => `<path ${o} d="M${pts.map(([x, z]) => `${(x + M).toFixed(1)} ${(z + M).toFixed(1)}`).join('L')}"/>`;
+  const line = (a, b) => { const p = []; for (let s = a; s <= b; s += 5) { track.sample(s, q); p.push([q.x, q.z]); } return p; }, all = line(0, track.length), cityLine = line(Z.cityFrom + 60, Z.cityTo);
+  const cityD = (x, z) => Math.sqrt(Math.min(...cityLine.map(([a, b]) => (a - x) ** 2 + (b - z) ** 2))), W = { motorway: 11, trunk: 11, primary: 10, secondary: 9, tertiary: 9, residential: 8, living_street: 6, pedestrian: 0 };
+  let roads = '', lawn = '', built = ''; const isCity = ([x, z]) => z > 78 || cityD(x, z) < 75;
+  for (const e of els) { if (!e.geometry || e.geometry.length < 2) continue; const t = e.tags || {}, m = e.geometry.map(map), A = m.map(([x, z]) => cityToGame(x, z)), B = m.map(([x, z]) => coastToGame(x, z));
+    if (t.highway) { const w = W[t.highway.replace('_link', '')]; if (!w || t.tunnel) continue; for (const [P, ok] of [[A, (p) => isCity(p) && shore(p[0], p[1]) > 260], [B, (p) => !isCity(p) && shore(p[0], p[1]) < 230 && shore(p[0], p[1]) > 34]]) { let run = []; const flush = () => { if (run.length > 1) { roads += path(run, `fill="none" stroke="#fff" stroke-width="${w}"`); if (P === A) built += path(run, 'fill="none" stroke="#fff" stroke-width="${w + 9}"'); } run = []; }; for (let i = 0; i < P.length; i++) { const nx = P[i + 1]; if (nx) { const n = Math.max(1, Math.ceil(Math.hypot(nx[0] - P[i][0], nx[1] - P[i][1]) / 6)); for (let k = 0; k < n; k++) { const p = [P[i][0] + (nx[0] - P[i][0]) * k / n, P[i][1] + (nx[1] - P[i][1]) * k / n]; if (ok(p)) run.push(p); else flush(); } } else if (ok(P[i])) run.push(P[i]); } flush(); } }
+    else if (t.leisure === 'park' || t.landuse === 'village_green') { const c = A[0]; if (isCity(c)) lawn += path(A, 'fill="#fff"'); } }
+  { // the ground under and around the houses that the city really built (city.json, one prism per house). Run again after tools/bake-capetown-city.mjs
+    const { MeshoptDecoder: D } = await import('meshoptimizer'); await D.ready; const p = JSON.parse(fs.readFileSync('public/models/capetown/city.json')).mass, bin = fs.readFileSync('public/models/capetown/city.bin'), v = new Uint8Array(p.vn * 8), ix = new Uint8Array(p.in * 4); D.decodeVertexBuffer(v, p.vn, 8, bin.subarray(p.v[0], p.v[0] + p.v[1])); D.decodeIndexBuffer(ix, p.in, 4, bin.subarray(p.i[0], p.i[0] + p.i[1]));
+    const P = new Int16Array(v.buffer), I = new Uint32Array(ix.buffer), xz = (k) => [P[k * 4] / p.scale, P[k * 4 + 2] / p.scale]; let d = ''; for (let i = 0; i < I.length; i += 3) { const [a, b, c] = [xz(I[i]), xz(I[i + 1]), xz(I[i + 2])]; if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 0.5) continue; d += `M${[a, b, c].map(([x, z]) => `${(x + M).toFixed(1)} ${(z + M).toFixed(1)}`).join('L')}Z`; } built += `<path d="${d}" fill="#fff" stroke="#fff" stroke-width="13"/>`;
+  }
+  // Green Point park: no old streets or yards, but paths of its own and a car park
+  const PARK = [[-640, -60], [-440, -110], [-424, -40], [-385, 45], [-330, 106], [-190, 262], [-205, 330], [-560, 330], [-640, 240]], PARK2 = [[-424, -40], [-440, -110], [-240, -140], [-165, -120], [-165, 130], [-215, 150], [-300, 128], [-340, 95], [-385, 45]], park = [PARK, PARK2].map((q) => path(q, 'fill="#000"')).join('');
+  const PATHS = [[[-428, -52], [-470, -20], [-490, 20], [-468, 80], [-452, 112], [-415, 108], [-375, 128], [-318, 180], [-282, 232], [-262, 290], [-300, 326]], [[-452, 112], [-492, 128], [-505, 170], [-470, 225], [-440, 268], [-395, 322]], [[-505, 170], [-556, 160]], [[-385, 60], [-415, 108]], [[-255, 200], [-318, 180]], [[-490, 20], [-560, -20], [-600, -40]], [[-395, -20], [-330, -65], [-300, -92], [-235, -100], [-185, -70], [-178, -10], [-205, 40], [-268, 42], [-330, 25], [-372, 8]], [[-268, 42], [-290, 78]], [[-300, -92], [-290, -130]]];
+  const smooth = (p) => { for (let k = 0; k < 3; k++) { const o = [p[0]]; for (let i = 0; i + 1 < p.length; i++) { const [a, b] = p[i], [c, d] = p[i + 1]; o.push([a * 0.75 + c * 0.25, b * 0.75 + d * 0.25], [a * 0.25 + c * 0.75, b * 0.25 + d * 0.75]); } o.push(p[p.length - 1]); p = o; } return p; };
+  const paths = PATHS.map((p) => path(smooth(p), 'fill="none" stroke="#fff" stroke-width="3.6"')).join(''), carPark = path([[-520, 214], [-490, 248], [-448, 300], [-478, 326], [-552, 236]], 'fill="#fff"') + path([[-478, 326], [-470, 345]], 'fill="none" stroke="#fff" stroke-width="7"');
+  built += path(cityLine, 'fill="none" stroke="#fff"  stroke-width="34" stroke-linecap="butt"');
+  const draw = async (s, blur) => { let p = sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${N}" height="${N}"><rect width="100%" height="100%" fill="#000"/><g stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`), { unlimited: true }); if (blur) p = p.blur(blur); return p.removeAlpha().extractChannel(0).raw().toBuffer(); };
+  const [r, g, b] = await Promise.all([draw(roads + park + carPark, 0.6), draw(lawn, 1.5), draw(built, 2.5)]), O = Buffer.alloc(N * N * 3), [pk, pp] = await Promise.all([draw(park.replaceAll('#000', '#fff'), 3), draw(paths, 0.7)]); for (let i = 0; i < N * N; i++) b[i] = Math.max(b[i] * (1 - pk[i] / 255), pp[i]);
+  for (let i = 0; i < N * N; i++) { O[i * 3] = r[i]; O[i * 3 + 1] = g[i]; O[i * 3 + 2] = b[i]; }
+  await sharp(O, { raw: { width: N, height: N, channels: 3 } }).webp({ quality: 90, effort: 5 }).toFile(OUT + 'cover.webp');
+  await sharp(O, { raw: { width: N, height: N, channels: 3 } }).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${N}" height="${N}">${path(all, 'fill="none" stroke="#fff" stroke-width="4"')}</svg>`) }]).png().toBuffer().then((x) => sharp(x).extract({ left: 400, top: 550, width: 1250, height: 1000 }).png().toFile('shots/capetown/land/cover.png'));
+  console.log('cover', fs.statSync(OUT + 'cover.webp').size);
+}

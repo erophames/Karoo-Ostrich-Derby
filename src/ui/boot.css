@@ -1,0 +1,8 @@
+/* Loading page. Linked from index.html so it is there before any script runs. */
+@font-face{font-family:Padstal;src:url(/fonts/padstal.ttf) format("truetype");font-display:swap}
+#boot{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:1.1rem;background:radial-gradient(120% 90% at 50% 108%,#6d3d1f 0%,#3a2114 38%,#1c120c 78%);color:#e9dfc8;font:1.05rem/1.4 Charter,"Bitstream Charter",Cambria,Georgia,serif}
+#boot::before{content:"Karoo Ostrich Derby";font:400 clamp(2.4rem,5vw,6rem)/1 Padstal,Georgia,serif;letter-spacing:.012em;color:#ece2cb}
+#boot::after{content:"";width:13.5rem;height:1.4rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M3 15C3 8 9 4 16 5c7 1 11 3 18 2 7-2 14-2 19 1 4 2 5 6 2 9-4 4-12 4-19 3-7 0-11 3-19 3C9 23 3 21 3 15Zm56-5 5 2-5 4c1-2 1-4 0-6ZM19 27c3-2 7 0 11 2 5 2 9 4 9 7 0 3-5 4-10 3-6-1-14-8-10-12Z' fill='%23b98a4a'/%3E%3C/svg%3E") 0 50%/2.7rem 1.4rem repeat-x;animation:boot-walk 2.4s steps(6) infinite}
+#boot-status{order:3;opacity:.86}
+@keyframes boot-walk{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -20% 0 0)}}
+@media (prefers-reduced-motion:reduce){#boot::after{animation:none}}

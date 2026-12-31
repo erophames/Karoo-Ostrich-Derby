@@ -1,0 +1,274 @@
+[
+  {
+    "file": "foot-tar-1.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single heavy footfalls of a very large two-legged bird running on a hard tar road, a flat leathery slap of a bare padded foot with one small hard click of a claw, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the ostriches on the tar of Beach Road and the city streets. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.tar.0",
+      "foot.tar.1",
+      "foot.tar.2",
+      "foot.tar.3"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-tar-2.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single heavy footfalls of a very large two-legged bird running on a hard tar road, a flat leathery slap of a bare padded foot with one small hard click of a claw, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the ostriches on the tar of Beach Road and the city streets. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.tar.4",
+      "foot.tar.5",
+      "foot.tar.6",
+      "foot.tar.7"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-paving.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single heavy footfalls of a very large two-legged bird on concrete paving slabs, a hard slap, a small claw click and a faint hollow knock of the loose slab, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the ostriches on the pavement beside the street. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.paving.0",
+      "foot.paving.1",
+      "foot.paving.2",
+      "foot.paving.3",
+      "foot.paving.4",
+      "foot.paving.5",
+      "foot.paving.6",
+      "foot.paving.7"
+    ],
+    "longest": 0.42
+  },
+  {
+    "file": "foot-sand-1.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single heavy footfalls of a very large animal on dry beach sand, a soft deep thud that sinks in, then a short spray of sand thrown up behind, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the ostriches on the beach. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.sand.0",
+      "foot.sand.1",
+      "foot.sand.2",
+      "foot.sand.3"
+    ],
+    "longest": 0.46
+  },
+  {
+    "file": "foot-sand-2.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. Single heavy footfalls of a very large animal on dry beach sand, a soft deep thud that sinks in, then a short spray of sand thrown up behind, one step at a time, a full second of silence between steps.",
+    "seconds": 8,
+    "loop": false,
+    "variants": 4,
+    "use": "Footfalls of the ostriches on the beach. The game cuts the clip into single steps. \"variants\" = 4: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "foot.sand.4",
+      "foot.sand.5",
+      "foot.sand.6",
+      "foot.sand.7"
+    ],
+    "longest": 0.46
+  },
+  {
+    "file": "surf.mp3",
+    "prompt": "Atlantic surf heard from a sandy beach thirty metres from the water, a steady wide low roar with a soft seething hiss on top, many small waves blended together, no single loud wave, no birds, no people, no wind noise, no music. Seamless ambience loop.",
+    "seconds": 22,
+    "loop": true,
+    "variants": 1,
+    "use": "Background bed. It gets louder and moves left or right with the distance and side of the sea.",
+    "replaces": [
+      "surf"
+    ],
+    "stereo": true
+  },
+  {
+    "file": "breaker-1.mp3",
+    "prompt": "One single ocean wave on a sandy beach, close: the water rises for one second, the wave falls over with a heavy hollow crash and rolls in as rushing foam that slowly fades to silence. One wave only, no birds, no people, no music.",
+    "seconds": 7,
+    "loop": false,
+    "variants": 1,
+    "use": "One wave breaks at the moment it breaks in the picture.",
+    "replaces": [
+      "breaker.0"
+    ],
+    "longest": 5.4
+  },
+  {
+    "file": "breaker-2.mp3",
+    "prompt": "One single medium Atlantic wave collapses on a shallow sandbar, a dull booming thump first, then a long tearing roar of white water that fades to silence. One wave only, no birds, no people, no music.",
+    "seconds": 7,
+    "loop": false,
+    "variants": 1,
+    "use": "One wave breaks at the moment it breaks in the picture.",
+    "replaces": [
+      "breaker.1"
+    ],
+    "longest": 5.4
+  },
+  {
+    "file": "breaker-3.mp3",
+    "prompt": "One single wave breaks slowly along a beach from left to right, a ripping crackle of the falling lip, then soft foam that fades to silence. One wave only, no birds, no people, no music.",
+    "seconds": 7,
+    "loop": false,
+    "variants": 1,
+    "use": "One wave breaks at the moment it breaks in the picture.",
+    "replaces": [
+      "breaker.2"
+    ],
+    "longest": 5.4
+  },
+  {
+    "file": "runup.mp3",
+    "prompt": "Close to wet beach sand: a thin sheet of sea water slides up the sand with a light hiss, stops, and sinks away with fine fizzing bubbles. Three separate times, each about four seconds, with two seconds of silence between them. No crashing waves, no birds, no music.",
+    "seconds": 20,
+    "loop": false,
+    "variants": 3,
+    "use": "The last thin water of a wave on the sand, heard when the bird runs near the water line. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "runup.0",
+      "runup.1",
+      "runup.2"
+    ],
+    "longest": 4.6
+  },
+  {
+    "file": "gull-1.mp3",
+    "prompt": "One kelp gull gives its full long call over a windy beach: two slow low mewing notes, then a fast series of eight loud kow kow kow notes that get lower. One bird only, no waves, no music.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 1,
+    "use": "A gull calls over the sea now and then.",
+    "replaces": [
+      "gull.0"
+    ],
+    "longest": 4.4
+  },
+  {
+    "file": "gull-2.mp3",
+    "prompt": "One kelp gull, two separate calls with two seconds of silence between them: first four short barking kow notes, then one long lazy mew. Low, round gull voice, no waves, no other birds, no music.",
+    "seconds": 7,
+    "loop": false,
+    "variants": 2,
+    "use": "A gull calls over the sea or between the buildings now and then. \"variants\" = 2: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "gull.1",
+      "gull.2"
+    ],
+    "longest": 1.8
+  },
+  {
+    "file": "flock.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. A small flock of about twelve gulls takes off from a beach at once, a sudden clatter of big wings beating hard that thins out as they fly away, one or two short alarm calls. Two separate take-offs with two seconds of silence between them.",
+    "seconds": 10,
+    "loop": false,
+    "variants": 2,
+    "use": "Gulls on the sand fly up when the race comes past. \"variants\" = 2: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "flock.0",
+      "flock.1"
+    ],
+    "longest": 3
+  },
+  {
+    "file": "sea-wind.mp3",
+    "prompt": "Steady strong summer wind at the seaside, broad and airy with soft low flutter, no whistling, no howling, no waves, no birds, no music. Seamless ambience loop.",
+    "seconds": 20,
+    "loop": true,
+    "variants": 1,
+    "use": "Background bed in the whole of Cape Town.",
+    "replaces": [
+      "seawind"
+    ],
+    "stereo": true
+  },
+  {
+    "file": "city.mp3",
+    "prompt": "Quiet city centre on a late Sunday afternoon heard from an empty street, a low distant hum of traffic some streets away, a soft drone of a roof fan, no car close by, no horns, no sirens, no voices, no music. Seamless ambience loop.",
+    "seconds": 20,
+    "loop": true,
+    "variants": 1,
+    "use": "Background bed, louder between the houses.",
+    "replaces": [
+      "city"
+    ],
+    "stereo": true
+  },
+  {
+    "file": "bell.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no voices, no reverb. An old brass ship’s bell struck once, clear and bright with a short clean ring, then after two seconds of silence struck once more.",
+    "seconds": 6,
+    "loop": false,
+    "variants": 2,
+    "use": "Countdown, laps and the last lap. \"variants\" = 2: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "bell.0",
+      "bell.1"
+    ],
+    "longest": 2.4
+  },
+  {
+    "file": "cheer.mp3",
+    "prompt": "A group of about fifteen spectators beside a street race suddenly cheers as the runners pass: happy shouts and whoops that jump up, some clapping, no clear words, no announcer, no music. Two separate cheers of about two and a half seconds, two seconds of silence between them.",
+    "seconds": 9,
+    "loop": false,
+    "variants": 2,
+    "use": "The group beside the road when the birds come past. \"variants\" = 2: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "cheer.0",
+      "cheer.1"
+    ],
+    "longest": 2.8,
+    "proposal": true
+  },
+  {
+    "file": "clap.mp3",
+    "prompt": "Close, dry nature-film field recording, no music, no reverb. About eight people clap their hands loosely, not in time, no voices. Two separate bursts of about two and a half seconds, two seconds of silence between them.",
+    "seconds": 9,
+    "loop": false,
+    "variants": 2,
+    "use": "Clapping of a group beside the road. \"variants\" = 2: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "clap.0",
+      "clap.1"
+    ],
+    "longest": 2.8,
+    "proposal": true
+  },
+  {
+    "file": "murmur.mp3",
+    "prompt": "A relaxed crowd of about thirty people waits outdoors beside a road, low mixed talk, no clear words, now and then a short laugh, no clapping, no cheering, no traffic, no music. Seamless ambience loop.",
+    "seconds": 20,
+    "loop": true,
+    "variants": 1,
+    "use": "People who wait for the birds.",
+    "replaces": [
+      "murmur"
+    ],
+    "stereo": true,
+    "proposal": true
+  },
+  {
+    "file": "hooter.mp3",
+    "prompt": "The horn of an old minibus taxi, heard from ten metres away in the open. Three separate hoots with two seconds of silence between them: first two short toots, then one longer toot, then three quick toots. Bright two-tone car horn, no engine, no voices, no music.",
+    "seconds": 10,
+    "loop": false,
+    "variants": 3,
+    "use": "Minibus taxis hoot for customers. \"variants\" = 3: that many separate sounds inside this one clip, with silence between them.",
+    "replaces": [
+      "hooter.0",
+      "hooter.1",
+      "hooter.2"
+    ],
+    "longest": 0.9,
+    "proposal": true
+  }
+]

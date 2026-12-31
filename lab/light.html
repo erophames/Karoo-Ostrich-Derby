@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden;background:#000}</style><canvas id="view"></canvas>
+<script type="module">
+// Calibration: ?shot=1&cam=x,y,z,tx,ty,tz,fov  grey/chrome/skin/rough balls, poles and cards on red soil. &bench=1
+import * as THREE from 'three'; import { createTrack } from '/shared/track.js'; import { createLighting } from '/src/render/lighting.js'; import { createPipeline } from '/src/render/pipeline.js';
+const Q = new URLSearchParams(location.search), renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('view'), powerPreference: 'high-performance' }); renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = false;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.12, 6000), koppie = (x, z) => 90 * THREE.MathUtils.smoothstep(260 - Math.hypot(x + 700, z - 100), 0, 90) + 0.03 * Math.sin(x * 2) * Math.sin(z * 2.3);
+const ctx = { renderer, scene, camera, quality: Q.get('q') || 'high', heights: { heightAt: koppie }, uniforms: { uTime: { value: 0 } }, systems: {} };
+try {
+ctx.systems.lighting = await createLighting(ctx); ctx.systems.pipeline = await createPipeline(ctx);
+const M = (o) => ctx.patchMaterial(new THREE.MeshPhysicalMaterial(o)), add = (g, m, x, y, z, s = 1) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.scale.setScalar(s); o.castShadow = o.receiveShadow = true; scene.add(o); return o; };
+const g = new THREE.PlaneGeometry(3000, 3000, 500, 500); g.rotateX(-Math.PI / 2); for (let i = 0; i < g.attributes.position.count; i++) g.attributes.position.setY(i, koppie(g.attributes.position.getX(i), g.attributes.position.getZ(i))); g.computeVertexNormals();
+add(g, M({ color: new THREE.Color().setRGB(0.36, 0.215, 0.135), roughness: 0.95 }), 0, 0, 0);
+const sp = new THREE.SphereGeometry(0.5, 64, 48); [{ color: 0x777777, roughness: 0.9 }, { color: 0xffffff, metalness: 1, roughness: 0.04 }, { color: 0xb0785c, roughness: 0.42 }, { color: 0x050505, roughness: 0.1, clearcoat: 1 }, { color: 0xeeeeee, roughness: 0.6 }, { color: 0x7a3a1c, metalness: 0.7, roughness: 0.55 }].forEach((o, i) => add(sp, M(o), 3.2 - i * 1.25, 0.5, 0));
+const pole = new THREE.CylinderGeometry(0.06, 0.06, 5, 12), pm = M({ color: 0x8a7a66, roughness: 0.8 }); for (let i = 0; i < 9; i++) add(pole, pm, -5 + (i % 2), 2.5, -14 + i * 11);
+const c = document.createElement('canvas'); c.width = c.height = 128; const k = c.getContext('2d'); k.strokeStyle = '#7d8250'; k.lineWidth = 3; for (let i = 0; i < 26; i++) { k.beginPath(); k.moveTo(64, 128); k.quadraticCurveTo(64 + (i - 13) * 2, 60, 64 + (i - 13) * 5, 10 + Math.abs(i - 13) * 4); k.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.9, 0.7).translate(0, 0.35, 0), M({ map: t, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.8 }), 1600), o = new THREE.Object3D(); for (let i = 0; i < 1600; i++) { const a = Math.sin(i * 12.9) * 43758.5, b = Math.sin(i * 78.2) * 12543.1, r = (a - Math.floor(a)) * 70 - 35, q = (b - Math.floor(b)) * 130 - 30; o.position.set(Math.abs(r) < 6 && q < 12 ? r + 9 * Math.sign(r || 1) : r, 0, q); o.rotation.y = i; o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.castShadow = true; im.frustumCulled = false; scene.add(im);
+const cam = (Q.get('cam') || '0.5,1.6,7.5,0,0.6,0,42').split(',').map(Number), frame = { racers: [], player: { x: 0, y: 0, z: 0 }, events: [] }; let ang = 0;
+const draw = () => { camera.position.set(cam[0] + ang, cam[1], cam[2]); camera.lookAt(cam[3], cam[4], cam[5]); camera.fov = cam[6] || 45; camera.updateProjectionMatrix(); ctx.systems.lighting.update(1 / 60, frame); renderer.info.reset(); ctx.systems.pipeline.render(1 / 60, frame); };
+for (let i = 0; i < +(Q.get('n') || 24); i++) { draw(); await new Promise((r) => requestAnimationFrame(r)); }
+let ms = 0; if (Q.has('bench')) { const gl = renderer.getContext(), px = new Uint8Array(4), a = performance.now(); for (let i = 0; i < 60; i++) { ang += 0.01; draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } ms = (performance.now() - a) / 60; }
+window.__ctx = ctx; window.__stats = { ms, calls: renderer.info.render.calls }; window.__ready = true;
+} catch (e) { console.error(e); window.__error = String(e.stack); }
+</script>
