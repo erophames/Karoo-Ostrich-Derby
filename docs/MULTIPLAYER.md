@@ -26,6 +26,8 @@ If friends cannot open the page:
 
 ## Over the internet
 
+The easy way is Cloudflare, see `docs/CLOUDFLARE.md`. The rest of this part is for your own server.
+
 You need a computer on the internet that can run Node.js 20.19 or newer (or 22.12 or newer) all the time, and that allows WebSocket.
 A small one is enough: 1 processor core and 512 MB of memory. Build the game on your own computer.
 

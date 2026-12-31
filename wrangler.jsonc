@@ -1,0 +1,13 @@
+// Cloudflare settings. See docs/CLOUDFLARE.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "karoo-ostrich-derby",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/ws", "/healthz"] },
+  "durable_objects": { "bindings": [{ "name": "GAME", "class_name": "GameServer" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameServer"] }],
+  "observability": { "enabled": true }
+}

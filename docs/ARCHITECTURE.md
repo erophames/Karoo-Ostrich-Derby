@@ -30,7 +30,7 @@ actor (ostrich) = { update(dt, racer, frame), getFootWorld(foot, outVec3), getHe
 | Sky, sun, shadows, IBL, haze, post-processing | `light` | src/render/, public/hdri/ |
 | Dust, debris, feathers burst, footprints, heat shimmer | `dust` | src/fx/, public/tex/fx* |
 | Race simulation, combat, AI, their tests | `game` | shared/sim.js, shared/ai.js, shared/combat.js, tests/sim* |
-| Multiplayer server and client | `net` | server/, src/net/, tests/net* |
+| Multiplayer server and client | `net` | server/, worker/, src/net/, tests/net* |
 | Menus, HUD, sound | `ui` | src/ui/, src/audio/, public/audio/, public/fonts/ |
 | Core loop, input, camera, track, config, index.html | lead | everything else |
 

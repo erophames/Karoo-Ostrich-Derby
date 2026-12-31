@@ -1,0 +1,7 @@
+# For Cloudflare (docs/CLOUDFLARE.md). All other files: the browser asks each time if the file is still the same, like server/static.js
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

@@ -179,7 +179,8 @@ export class Rooms {
       for (const r of this.map.values()) { try { r.update(); } catch (e) { this.log(`[room ${r.code}] update failed`, e); } if (!r.members.length) this.map.delete(r.code); }
     }
   }
-  run() { if (this.stopped) return; this.pump(); this.timer = setTimeout(() => this.run(), this.map.size ? 4 : 25); }
+  run() { if (this.stopped) return; this.pump(); if (this.stopIdle && !this.map.size) { this.timer = null; return; } this.timer = setTimeout(() => this.run(), this.map.size ? 4 : 25); }
+  wake() { if (this.timer) return; this.last = this.now(); this.run(); } // for hosts that sleep between races (stopIdle): call it after a message
   stop() { this.stopped = true; clearTimeout(this.timer); }
 }
 const score = (r) => (r.state === 'lobby' ? 100 : 0) + r.connected.length;
